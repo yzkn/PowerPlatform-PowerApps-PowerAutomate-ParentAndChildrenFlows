@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{172de84b-fbb7-583d-9d87-943dc7977ae8}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="pcf_id" select="1" icon="1" preview="1">
+        <row name="result" id="pcf_resultid">
+          <cell name="pcf_id" width="200" />
+          <cell name="pcf_status" width="80" />
+          <cell name="pcf_parentstart" width="210" />
+          <cell name="pcf_childstart" width="210" />
+          <cell name="pcf_childend" width="210" />
+          <cell name="pcf_parentend" width="210" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="pcf_result">
+          <attribute name="pcf_resultid" />
+          <attribute name="pcf_id" />
+          <attribute name="pcf_status" />
+          <attribute name="pcf_parentstart" />
+          <attribute name="pcf_childstart" />
+          <attribute name="pcf_childend" />
+          <attribute name="pcf_parentend" />
+          <attribute name="createdon" />
+          <order attribute="createdon" descending="true" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="pcf_status" operator="eq" value="100000002" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.1.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="失敗の実行結果（非同期）" languagecode="1041" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

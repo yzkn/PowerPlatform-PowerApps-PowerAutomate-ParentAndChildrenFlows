@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name>pcf__93ddc</Name>
+  <AppVersion>2026-12-23T08:26:34Z</AppVersion>
+  <Status>Ready</Status>
+  <CreatedByClientVersion>3.26121.9.0</CreatedByClientVersion>
+  <MinClientVersion>3.26121.9.0</MinClientVersion>
+  <Tags>{"primaryDeviceWidth":"1366","primaryDeviceHeight":"768","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Tablet","showStatusBar":"false","publisherVersion":"3.26121.9","minimumRequiredApiVersion":"2.2.0","hasComponent":"false","hasUnlockedComponent":"false","isUnifiedRootApp":"false","offlineLargeFilesSupport":"false","sienaVersion":"20261223T082332Z-3.24031.25.0","m365CopilotSettingValue":"0"}</Tags>
+  <IsCdsUpgraded>0</IsCdsUpgraded>
+  <GalleryItemId xsi:nil="true"></GalleryItemId>
+  <BackgroundColor>RGBA(0,176,240,1)</BackgroundColor>
+  <DisplayName>親子フロー呼び出し</DisplayName>
+  <Description xsi:nil="true"></Description>
+  <CommitMessage xsi:nil="true"></CommitMessage>
+  <Publisher></Publisher>
+  <AuthorizationReferences>[]</AuthorizationReferences>
+  <ConnectionReferences>{"0f2eb9be-7c23-48b1-95bb-771f138d84c4":{"id":"/providers/microsoft.powerapps/apis/shared_logicflows","displayName":"ロジック フロー","iconUri":"https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png","dataSources":["親フロー"],"dependencies":[],"dependents":[],"parameterHints":{"workflowName":{"value":"d73a3b92-03fe-4843-b2f5-0ba061e4ff3e"},"workflowEntityId":{"value":"a649638a-e0e3-ee11-904c-002248632be9"},"workflowDisplayName":{"value":"親フロー"}},"parameterHintsV2":{"workflowName":{"value":"d73a3b92-03fe-4843-b2f5-0ba061e4ff3e"},"workflowEntityId":{"value":"a649638a-e0e3-ee11-904c-002248632be9"},"workflowDisplayName":{"value":"親フロー"}},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard","actions":["Run"]},"c32ccddd-8c6a-445e-b2a9-1e2046acd8fb":{"id":"/providers/microsoft.powerapps/apis/shared_logicflows","displayName":"ロジック フロー","iconUri":"https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png","dataSources":["親フロー（非同期）"],"dependencies":["92d2181c-027c-4b55-8e83-18fc6aafee8d"],"dependents":[],"parameterHints":{"workflowName":{"value":"d4ef9efa-432b-4d3b-bc40-c826bef635bf"},"workflowEntityId":{"value":"0d07d34d-e5e3-ee11-904c-002248632be9"},"workflowDisplayName":{"value":"親フロー（非同期）"},"92d2181c-027c-4b55-8e83-18fc6aafee8d":{"value":"shared_commondataserviceforapps"}},"parameterHintsV2":{"workflowName":{"value":"d4ef9efa-432b-4d3b-bc40-c826bef635bf"},"workflowEntityId":{"value":"0d07d34d-e5e3-ee11-904c-002248632be9"},"workflowDisplayName":{"value":"親フロー（非同期）"},"shared_commondataserviceforapps":{"value":"92d2181c-027c-4b55-8e83-18fc6aafee8d"}},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard","actions":["Run"]},"92d2181c-027c-4b55-8e83-18fc6aafee8d":{"id":"/providers/microsoft.powerapps/apis/shared_commondataserviceforapps","displayName":"Microsoft Dataverse","iconUri":"https://static.powerapps.com/resource/ppcr/releases/v1.0.1836/1.0.1836.5148/commondataserviceforapps/icon.png","dataSources":[],"dependencies":[],"dependents":["c32ccddd-8c6a-445e-b2a9-1e2046acd8fb"],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Premium"}}</ConnectionReferences>
+  <DatabaseReferences>{"default.cds":{"databaseDetails":{"referenceType":"Environmental","environmentName":"default.cds","overrideValues":{"status":"NotSpecified","environmentVariableName":""}},"dataSources":{"実行結果（非同期）":{"entitySetName":"pcf_results","logicalName":"pcf_result"}}}}</DatabaseReferences>
+  <AppComponents>[]</AppComponents>
+  <AppComponentDependencies>[]</AppComponentDependencies>
+  <CanConsumeAppPass>1</CanConsumeAppPass>
+  <CanvasAppType>0</CanvasAppType>
+  <BypassConsent>0</BypassConsent>
+  <AdminControlBypassConsent>0</AdminControlBypassConsent>
+  <EmbeddedApp xsi:nil="true"></EmbeddedApp>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <CdsDependencies>{"cdsdependencies":[{"dependencyid":"a649638a-e0e3-ee11-904c-002248632be9","componenttype":29,"componenttypeplatformname":"Workflow"},{"dependencyid":"0d07d34d-e5e3-ee11-904c-002248632be9","componenttype":29,"componenttypeplatformname":"Workflow"},{"logicalname":"pcf_result","componenttype":1}]}</CdsDependencies>
+  <IsCustomizable>1</IsCustomizable>
+  <BackgroundImageUri>/CanvasApps/pcf__93ddc_BackgroundImageUri</BackgroundImageUri>
+  <DocumentUri>/CanvasApps/pcf__93ddc_DocumentUri.msapp</DocumentUri>
+</CanvasApp>

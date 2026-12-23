@@ -1,0 +1,214 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "pcf_sharedcommondataserviceforapps_b1302"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "f87fcbe7-137b-4457-855f-a8fc8c1aee24"
+          },
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "Key",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Keyを指定してください",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "開始日時を代入する": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "50989c62-1e69-4630-a648-f8a0ab587a06"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "開始日時",
+                "type": "string",
+                "value": "@{utcNow()}"
+              }
+            ]
+          }
+        },
+        "終了日時を代入する": {
+          "runAfter": {
+            "子フローの実行": [
+              "Succeeded",
+              "Failed",
+              "Skipped",
+              "TimedOut"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "971411d7-7cfb-4313-afeb-cb7140f55645"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "終了日時",
+                "type": "string",
+                "value": "@{utcNow()}"
+              }
+            ]
+          }
+        },
+        "子フローの実行": {
+          "runAfter": {
+            "結果の行を作る": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "74c9c773-6e46-4114-b640-d7d1ad2aeafa"
+          },
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflowReferenceName": "080e21cd-e3e3-ee11-904c-002248632be9"
+            },
+            "body": {
+              "text": "@triggerBody()?['text']",
+              "text_1": "@outputs('結果の行を作る')?['body/pcf_resultid']"
+            }
+          }
+        },
+        "結果の行を作る": {
+          "runAfter": {
+            "開始日時を代入する": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "pcf_results",
+              "item/pcf_id": "@triggerBody()?['text']",
+              "item/pcf_parentstart": "@variables('開始日時')",
+              "item/pcf_status": 100000000
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "description": "子フローより先に行を作り、行の ID を渡す。アプリはこの行の状態で終わったかどうかを判断する"
+        },
+        "子フローの結果の確認": {
+          "runAfter": {
+            "終了日時を代入する": [
+              "Succeeded"
+            ]
+          },
+          "type": "If",
+          "expression": {
+            "equals": [
+              "@body('子フローの実行')?['結果']",
+              "成功"
+            ]
+          },
+          "actions": {
+            "完了を記録する": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "pcf_results",
+                  "recordId": "@outputs('結果の行を作る')?['body/pcf_resultid']",
+                  "item/pcf_parentend": "@variables('終了日時')",
+                  "item/pcf_status": 100000001
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "失敗を記録する": {
+                "runAfter": {},
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "UpdateOnlyRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "pcf_results",
+                    "recordId": "@outputs('結果の行を作る')?['body/pcf_resultid']",
+                    "item/pcf_parentend": "@variables('終了日時')",
+                    "item/pcf_status": 100000002
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "失敗で終了する": {
+                "runAfter": {
+                  "失敗を記録する": [
+                    "Succeeded",
+                    "Failed",
+                    "Skipped",
+                    "TimedOut"
+                  ]
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Failed",
+                  "runError": {
+                    "message": "子フローが失敗しました。"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}
