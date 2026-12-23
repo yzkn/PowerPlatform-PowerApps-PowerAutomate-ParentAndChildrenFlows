@@ -1,0 +1,211 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "pcf_sharedcommondataserviceforapps_b1302"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "a8cc1723-2ce8-4c9b-89f2-08f9625e615a"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "Key",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Keyを指定してください",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_1": {
+                  "title": "ResultId",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "結果を書き込む行の ID を指定してください",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text",
+                "text_1"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "開始日時を代入する": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "d08791eb-e6d6-4549-bdf0-a2e5f8b62525"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "開始日時",
+                "type": "string",
+                "value": "@{utcNow()}"
+              }
+            ]
+          }
+        },
+        "5秒待機する": {
+          "runAfter": {
+            "開始日時を代入する": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "dae3c180-f11e-4b1c-a2b9-5bb8237a71b8"
+          },
+          "type": "Wait",
+          "inputs": {
+            "interval": {
+              "count": 5,
+              "unit": "Second"
+            }
+          }
+        },
+        "終了日時を代入する": {
+          "runAfter": {
+            "5秒待機する": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a6897e74-1b05-4d2a-a7ca-6a324784eaae"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "終了日時",
+                "type": "string",
+                "value": "@{utcNow()}"
+              }
+            ]
+          }
+        },
+        "PowerApp_または_Flow_に応答する": {
+          "runAfter": {
+            "結果の行を更新する": [
+              "Succeeded"
+            ]
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "結果": "成功"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "結果": {
+                  "title": "結果",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "description": "親フローは、この応答を待つ"
+        },
+        "結果の行を更新する": {
+          "runAfter": {
+            "終了日時を代入する": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "pcf_results",
+              "recordId": "@triggerBody()?['text_1']",
+              "item/pcf_childstart": "@variables('開始日時')",
+              "item/pcf_childend": "@variables('終了日時')"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "失敗を応答する": {
+          "runAfter": {
+            "結果の行を更新する": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "結果": "失敗"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "結果": {
+                  "title": "結果",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "description": "応答せずに失敗すると、親フローが子フローを何度も呼び直すので、失敗したときも応答する"
+        },
+        "失敗で終了する": {
+          "runAfter": {
+            "失敗を応答する": [
+              "Succeeded",
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "type": "Terminate",
+          "inputs": {
+            "runStatus": "Failed",
+            "runError": {
+              "message": "結果を記録できませんでした。"
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}
